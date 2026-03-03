@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Playfair Display – display headings */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("/assets/fonts/PlayfairDisplay-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Fraunces – decorative display accent */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* General Sans – body & UI */
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans-Variable.woff2") format("woff2");
+  font-weight: 200 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* ── Delhiwala Sweet House: warm Indian festive palette ── */
+    /* Deep Maroon / Crimson primary */
+    --primary: 0.38 0.18 15;
+    --primary-foreground: 0.97 0.04 85;
+
+    /* Ivory / cream background */
+    --background: 0.97 0.015 85;
+    --foreground: 0.18 0.04 30;
+
+    /* Gold accent */
+    --accent: 0.72 0.12 72;
+    --accent-foreground: 0.18 0.04 30;
+
+    /* Card — warm off-white */
+    --card: 0.99 0.008 80;
+    --card-foreground: 0.18 0.04 30;
+
+    --popover: 0.99 0.008 80;
+    --popover-foreground: 0.18 0.04 30;
+
+    /* Secondary — muted saffron-orange tint */
+    --secondary: 0.93 0.04 72;
+    --secondary-foreground: 0.32 0.06 30;
+
+    --muted: 0.93 0.025 72;
+    --muted-foreground: 0.52 0.04 45;
+
+    /* Border & input — warm gold tint */
+    --border: 0.85 0.06 72;
+    --input: 0.88 0.04 72;
+    --ring: 0.38 0.18 15;
+
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Chart tokens */
+    --chart-1: 0.72 0.12 72;
+    --chart-2: 0.38 0.18 15;
+    --chart-3: 0.6 0.09 50;
+    --chart-4: 0.82 0.1 55;
+    --chart-5: 0.55 0.15 25;
+
+    /* Sidebar — inherits warm palette */
+    --sidebar: 0.97 0.015 85;
+    --sidebar-foreground: 0.18 0.04 30;
+    --sidebar-primary: 0.38 0.18 15;
+    --sidebar-primary-foreground: 0.97 0.04 85;
+    --sidebar-accent: 0.93 0.04 72;
+    --sidebar-accent-foreground: 0.32 0.06 30;
+    --sidebar-border: 0.85 0.06 72;
+    --sidebar-ring: 0.38 0.18 15;
+
+    /* Custom tokens */
+    --gold: 0.72 0.12 72;
+    --gold-deep: 0.55 0.11 65;
+    --maroon: 0.38 0.18 15;
+    --maroon-deep: 0.28 0.14 15;
+    --cream: 0.97 0.015 85;
+    --saffron: 0.80 0.13 55;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "General Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Playfair Display", Georgia, serif;
+  }
+}
+
+/* Decorative pattern overlay for sections */
+.pattern-paisley {
+  background-image: 
+    radial-gradient(ellipse at 20% 50%, oklch(0.72 0.12 72 / 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, oklch(0.38 0.18 15 / 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 60% 80%, oklch(0.80 0.13 55 / 0.05) 0%, transparent 40%);
+}
+
+/* Ornamental divider */
+.ornament-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.ornament-line::before,
+.ornament-line::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    oklch(0.72 0.12 72 / 0.6),
+    transparent
+  );
+}
+
+/* Star rating */
+.star-gold {
+  color: oklch(0.72 0.12 72);
+  fill: oklch(0.72 0.12 72);
+}
+
+/* Hero text shadow for legibility */
+.hero-text-shadow {
+  text-shadow: 0 2px 20px oklch(0.12 0.05 15 / 0.8), 0 4px 40px oklch(0.12 0.05 15 / 0.5);
+}
+
+/* Card hover glow */
+.sweet-card:hover {
+  box-shadow: 0 8px 30px oklch(0.38 0.18 15 / 0.15), 0 2px 8px oklch(0.72 0.12 72 / 0.12);
+}
+
+/* Gold shimmer button */
+.btn-zomato {
+  background: linear-gradient(135deg, oklch(0.72 0.12 72) 0%, oklch(0.62 0.15 45) 100%);
+  color: oklch(0.15 0.04 30);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.btn-zomato:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px oklch(0.38 0.18 15 / 0.35);
+  filter: brightness(1.05);
+}
+
+.btn-zomato:active {
+  transform: translateY(0);
+}
+
+/* Noise grain overlay */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 128px 128px;
+  opacity: 0.35;
+  mix-blend-mode: overlay;
+}
